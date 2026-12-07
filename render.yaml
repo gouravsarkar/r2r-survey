@@ -1,0 +1,29 @@
+# Render Blueprint: creates the website and its database together.
+# In Render: New > Blueprint > pick this GitHub repo. See README "Hosting on Render".
+
+services:
+  - type: web
+    name: r2r-survey
+    runtime: docker
+    plan: free
+    region: frankfurt # closest Render region to the UK; must match the database
+    healthCheckPath: /api/health
+    autoDeploy: true # redeploys whenever you push to main
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: r2r-survey-db
+          property: connectionString
+      - key: ADMIN_USERNAME
+        value: admin
+      # Not stored in GitHub: Render asks you to type it when you create the Blueprint.
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: r2r-survey-db
+    plan: free # NOTE: Render deletes free databases 30 days after creation
+    region: frankfurt
+    databaseName: r2r_survey
+    user: r2r
+    ipAllowList: [] # no access from the internet; only Render services can connect

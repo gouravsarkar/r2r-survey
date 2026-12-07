@@ -1,0 +1,10 @@
+.git
+.claude
+**/.env
+**/*.db
+**/__pycache__
+backend/.venv
+frontend/node_modules
+frontend/.next
+frontend/out
+phone-qr.png

@@ -3,7 +3,7 @@
 A feedback survey for the Routes to Roots program.
 
 - **Frontend:** Next.js (React, TypeScript), in `frontend/`
-- **Backend:** Python FastAPI with SQLite, in `backend/`
+- **Backend:** Python FastAPI, in `backend/`. It uses SQLite on your own PC and PostgreSQL on Render (whenever `DATABASE_URL` is set).
 
 ## How the survey works
 
@@ -94,11 +94,33 @@ Stop the backend and delete `backend/survey.db`. It is recreated empty on the ne
 
 Interactive API docs: http://127.0.0.1:8000/docs
 
+## Hosting on Render
+
+The site runs as **one Render web service** plus a **Render Postgres database**, both on the free plan. Render builds the `Dockerfile`:
+- The Next.js pages are built into plain files.
+- FastAPI serves those pages and the `/api` endpoints from the same address.
+- `render.yaml` describes both the service and the database, so Render sets them up together.
+
+### First deploy
+1. Sign in at [render.com](https://render.com) with GitHub, and give Render access to the `r2r-survey` repository.
+2. Choose **New → Blueprint** and pick this repository. Render reads `render.yaml`.
+3. When Render asks for **`ADMIN_PASSWORD`**, type a strong password. It's stored only in Render, never in GitHub. The username is `admin`.
+4. Click **Apply**. The first build takes a few minutes. Your site is then live at `https://r2r-survey.onrender.com`, or a similar address that Render shows you.
+
+After that, every push to `main` redeploys automatically.
+
+### Free plan limits
+- **Sleeping:** the site sleeps after 15 minutes with no visitors. The next visitor waits about a minute while it wakes up. Open the link yourself shortly before you share it.
+- **Database expiry:** Render deletes the free database **30 days after it's created**, along with all responses. There's a 14-day grace period to upgrade to a paid plan. **Download the CSV from `/admin` before then.** Render emails you as the date approaches.
+- **Sign-ins:** admin sign-ins are kept in memory, so you'll need to sign in again after the site wakes up or redeploys.
+
+### Changing the admin password
+In Render: open the **r2r-survey** service, go to **Environment**, edit `ADMIN_PASSWORD`, and save. Render restarts the service with the new password.
+
 ## Before going live
 
 - Serve the site over **HTTPS**. The admin password and named emails must not travel in plain text.
 - **Change the password from `admin123`** to a strong one in `backend/.env` on the server, and never commit that file. `admin123` is one of the first passwords anyone guessing would try.
 - Consider limiting failed login attempts, for example at the reverse proxy.
-- Back up `survey.db`. For larger events or several servers, switch to Postgres.
 - Consider rate limiting `POST /api/responses`, for example at the reverse proxy, to block spam submissions.
 - Add a short privacy notice saying who sees named responses and how long they are kept.
