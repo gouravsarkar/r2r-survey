@@ -74,6 +74,20 @@ button:disabled { opacity: 0.6; cursor: default; }
 }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
+/* Welcome message and privacy note */
+/* The welcome card and privacy note sit above and below every survey screen. */
+.welcome { margin-bottom: 16px; }
+.welcome p { margin: 0 0 12px; }
+.welcome p:last-child { margin-bottom: 0; }
+.step-title { font-size: 1.35rem; color: var(--accent); margin: 0 0 14px; }
+.card.center .step-title { font-size: 1.6rem; }
+.privacy-note {
+  margin-top: 16px; padding: 14px 16px;
+  background: var(--accent-soft); border-left: 4px solid var(--orange); border-radius: 8px;
+  font-size: 0.9rem; color: var(--text); line-height: 1.5;
+}
+.privacy-note strong { color: var(--accent); }
+
 /* Choose anonymous / named */
 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .choice {

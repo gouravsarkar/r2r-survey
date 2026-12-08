@@ -8,7 +8,18 @@ type AnswerValue = number | string;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Every survey screen is framed by the same welcome message (top) and privacy note (bottom).
 export default function SurveyPage() {
+  return (
+    <>
+      <WelcomeMessage />
+      <SurveySteps />
+      <PrivacyNote />
+    </>
+  );
+}
+
+function SurveySteps() {
   const [step, setStep] = useState<Step>("choose");
   const [anonymous, setAnonymous] = useState<boolean | null>(null);
   const [name, setName] = useState("");
@@ -90,7 +101,7 @@ export default function SurveyPage() {
   if (step === "thanks") {
     return (
       <section className="card center">
-        <h1>Thank you!</h1>
+        <h2 className="step-title">Thank you!</h2>
         <p>Your feedback has been received and will help us shape future Routes to Roots events.</p>
       </section>
     );
@@ -99,12 +110,7 @@ export default function SurveyPage() {
   if (step === "choose") {
     return (
       <section className="card">
-        <h1>Event feedback</h1>
-        <p>
-          Thanks for joining us at Routes to Roots. This short survey takes about two minutes. Your answers help us
-          improve future events.
-        </p>
-        <h2 className="sub">How would you like to respond?</h2>
+        <h2 className="step-title">How would you like to respond?</h2>
         <div className="choice-grid">
           <button type="button" className="choice" onClick={() => choose(true)}>
             <strong>Stay anonymous</strong>
@@ -125,7 +131,7 @@ export default function SurveyPage() {
         <button type="button" className="link-btn" onClick={() => setStep("choose")}>
           ← Back
         </button>
-        <h1>Your details</h1>
+        <h2 className="step-title">Your details</h2>
         <form onSubmit={submitDetails} noValidate>
           <label className="field">
             <span>Name</span>
@@ -210,6 +216,32 @@ export default function SurveyPage() {
         </form>
       )}
     </section>
+  );
+}
+
+function WelcomeMessage() {
+  return (
+    <section className="card welcome" aria-labelledby="welcome-title">
+      <h1 id="welcome-title">Thank you for joining us</h1>
+      <p>
+        Thank you for being part of <strong>Routes to Roots</strong> at Whitworth. We are truly humbled that you chose
+        to spend the afternoon with us, and your presence made it special.
+      </p>
+      <p>
+        We&apos;d love to hear what you thought. This short survey takes about two minutes, and every response helps us
+        shape future events.
+      </p>
+    </section>
+  );
+}
+
+function PrivacyNote() {
+  return (
+    <aside className="privacy-note" aria-label="How your feedback is used">
+      <strong>Your privacy matters.</strong> Your responses will be seen only by the Routes to Roots committee and used
+      solely to improve our future programmes. They will never be shared with anyone else, or used for marketing or
+      promotion.
+    </aside>
   );
 }
 

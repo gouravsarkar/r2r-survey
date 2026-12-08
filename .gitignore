@@ -11,5 +11,6 @@ frontend/out/
 frontend/next-env.d.ts
 frontend/*.tsbuildinfo
 
-# Local-network QR code (address changes per network)
+# QR code images (made locally, not part of the site)
 phone-qr.png
+survey-qr.png
