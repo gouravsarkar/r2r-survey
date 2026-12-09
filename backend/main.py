@@ -17,7 +17,7 @@ from sqlalchemy import func, select
 load_dotenv()
 
 from db import engine, init_db, responses  # noqa: E402  (needs env loaded first)
-from questions import QUESTIONS, RATING_IDS, RATING_LABELS  # noqa: E402
+from questions import QUESTIONS, RATING_IDS  # noqa: E402
 from schemas import LoginIn, SubmissionIn  # noqa: E402
 
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "")
@@ -83,7 +83,7 @@ def health():
 
 @app.get("/api/questions")
 def get_questions():
-    return {"questions": QUESTIONS, "rating_labels": RATING_LABELS}
+    return {"questions": QUESTIONS}
 
 
 @app.post("/api/responses", status_code=status.HTTP_201_CREATED)

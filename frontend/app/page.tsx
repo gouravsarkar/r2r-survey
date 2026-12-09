@@ -196,13 +196,12 @@ function SurveySteps() {
 
       {data && (
         <form onSubmit={submitSurvey} noValidate>
-          <p className="muted scale-hint">For rating questions, 1 = didn&apos;t like and 5 = liked very much.</p>
+          <p className="muted scale-hint">For each rating, choose 1 (lowest) to 5 (highest).</p>
           {data.questions.map((q, i) => (
             <QuestionBlock
               key={q.id}
               index={i + 1}
               question={q}
-              labels={data.rating_labels}
               value={answers[q.id]}
               invalid={missing.includes(q.id)}
               onChange={(v) => setAnswer(q.id, v)}
@@ -248,14 +247,12 @@ function PrivacyNote() {
 function QuestionBlock({
   index,
   question: q,
-  labels,
   value,
   invalid,
   onChange,
 }: {
   index: number;
   question: Question;
-  labels: Record<string, string>;
   value: AnswerValue | undefined;
   invalid: boolean;
   onChange: (v: AnswerValue) => void;
@@ -288,7 +285,7 @@ function QuestionBlock({
 
   const options =
     q.type === "rating"
-      ? [1, 2, 3, 4, 5].map((n) => ({ value: n, main: String(n), sub: labels[String(n)] }))
+      ? [1, 2, 3, 4, 5].map((n) => ({ value: n, main: String(n), sub: q.labels?.[String(n)] ?? "" }))
       : [
           { value: "yes", main: "Yes", sub: "" },
           { value: "no", main: "No", sub: "" },

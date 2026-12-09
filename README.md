@@ -10,7 +10,10 @@ A feedback survey for the Routes to Roots program.
 1. **Welcome screen.** The respondent chooses **Stay anonymous** or **Share my name and email**.
 2. **Your details** (named only): name and email, validated in the browser and again on the server.
 3. **Questionnaire:**
-   - Q1–Q4 are rated 1–5 (1 = didn't like, 5 = liked very much).
+   - Q1–Q4 are rated 1–5 (1 = lowest, 5 = highest). Each question has its own wording for the scale:
+     - Q1 experience and Q4 venue: Poor · Fair · Good · Very good · Excellent
+     - Q2 talks: Not useful · Slightly useful · Useful · Very useful · Extremely useful
+     - Q3 would you return: Definitely not · Unlikely · Maybe · Likely · Definitely
    - Q5 is Yes/No.
    - Q6 is an optional comment box.
    - Required questions must be answered before the survey can be submitted.
@@ -74,7 +77,7 @@ This is for testing only. For the real event, put the site online with HTTPS (se
 ## Changing the questions
 
 Edit `backend/questions.py`.
-- **Wording or labels:** the change shows up on the site immediately.
+- **Wording or scale labels:** the change shows up on the site after restarting the backend (or redeploying on Render).
 - **Adding or removing a question:** also update the column in `backend/db.py`, the field in `backend/schemas.py`, `CSV_COLUMNS` in `backend/main.py`, and the admin table in `frontend/app/admin/page.tsx`.
 
 ## Resetting data

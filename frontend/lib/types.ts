@@ -6,11 +6,12 @@ export interface Question {
   text: string;
   required: boolean;
   max_length?: number;
+  /** Wording for each point of a 1-5 rating, e.g. {"1": "Poor", ..., "5": "Excellent"}. */
+  labels?: Record<string, string>;
 }
 
 export interface QuestionsResponse {
   questions: Question[];
-  rating_labels: Record<string, string>;
 }
 
 export interface RatingSummary {
