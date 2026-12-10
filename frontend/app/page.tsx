@@ -221,10 +221,12 @@ function SurveySteps() {
 function WelcomeMessage() {
   return (
     <section className="card welcome" aria-labelledby="welcome-title">
-      <h1 id="welcome-title">Thank you for joining us</h1>
+      {/* "Event Feedback" is the main (bigger) heading; the event name sits under it as a subtitle. */}
+      <h1 id="welcome-title">Event Feedback</h1>
+      <p className="event-name">Routes to Roots – The Global UK Indian Story</p>
       <p>
-        Thank you for being part of <strong>Routes to Roots</strong> at Whitworth. We are truly humbled that you chose
-        to spend the afternoon with us, and your presence made it special.
+        Thank you for joining us at Whitworth. We are truly humbled that you chose to spend the afternoon with us,
+        sharing in the journeys, conversations and celebration that make up our story. Your presence made it special.
       </p>
       <p>
         We&apos;d love to hear what you thought. This short survey takes about two minutes, and every response helps us

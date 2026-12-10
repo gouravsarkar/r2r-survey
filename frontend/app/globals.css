@@ -79,6 +79,10 @@ button:disabled { opacity: 0.6; cursor: default; }
 .welcome { margin-bottom: 16px; }
 .welcome p { margin: 0 0 12px; }
 .welcome p:last-child { margin-bottom: 0; }
+.welcome h1 { line-height: 1.2; margin-bottom: 4px; }
+.welcome .event-name {
+  margin: 0 0 16px; font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: #93461a;
+}
 .step-title { font-size: 1.35rem; color: var(--accent); margin: 0 0 14px; }
 .card.center .step-title { font-size: 1.6rem; }
 .privacy-note {

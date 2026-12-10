@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Routes to Roots – Event Feedback",
-  description: "Share your feedback on the Routes to Roots event.",
+  title: "Routes to Roots – The Global UK Indian Story | Event Feedback",
+  description: "Share your feedback on Routes to Roots – The Global UK Indian Story.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
